@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cjlsuggqh3ycu"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_m0bfa"]
+load_path = "res://.godot/imported/warioware background.png-b94daf21ae1be491c50f7944acb4fcad.ctex"
+
+[node name="minigame_3" type="Node2D" unique_id=127212334]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1686852443]
+repeat_size = Vector2(1000, 0)
+autoscroll = Vector2(100, 0)
+repeat_times = 10
+
+[node name="TextureRect" type="TextureRect" parent="Parallax2D" unique_id=1358892226]
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.59977055, 0.59958625)
+texture = SubResource("CompressedTexture2D_m0bfa")
