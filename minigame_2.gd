@@ -17,9 +17,10 @@ func _process(_delta: float) -> void:
 		return
 	if buttons_pressed >= 7:
 		finished = true
-		get_tree().change_scene_to_file("res://scenes/winscreen.tscn")
+		get_tree().change_scene_to_file("res://scenes/levelscene.tscn")
 	
 	elif timer_end:
+		finished = true
 		Globalscript.lives -= 1
 		Globalscript.minigames_done -= 1
 		get_tree().change_scene_to_file("res://scenes/levelscene.tscn")

@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://c0k6k6dwm4wfk"]
+
+[ext_resource type="Script" uid="uid://cyuq86t1y48ay" path="res://scripts/minigame_3.gd" id="1_rguwe"]
+[ext_resource type="Texture2D" uid="uid://c5ujabs0y3wxf" path="res://assets/warioware background.png" id="1_vhxdv"]
+[ext_resource type="Script" uid="uid://c8maw5hkfxmnm" path="res://scripts/basket.gd" id="2_4c0c6"]
+[ext_resource type="PackedScene" uid="uid://buugx8l7y4ddu" path="res://scenes/fallingpear.tscn" id="2_knknf"]
+[ext_resource type="PackedScene" uid="uid://bxtgyt5ryfc6s" path="res://scenes/themedtimer.tscn" id="3_4c0c6"]
+[ext_resource type="Texture2D" uid="uid://dhv7qvjxoxjxb" path="res://assets/wariowarebasket.png" id="3_yiing"]
+[ext_resource type="FontFile" uid="uid://dne10vnt5b88d" path="res://assets/Isometra-Regular.ttf" id="6_knknf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yiing"]
+size = Vector2(223.56226, 111.781006)
+
+[node name="minigame_3" type="Node2D" unique_id=2000148552]
+script = ExtResource("1_rguwe")
+fallingpear = ExtResource("2_knknf")
+target = 8
+
+[node name="background" type="TextureRect" parent="." unique_id=628106492]
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.60003346, 0.59933245)
+texture = ExtResource("1_vhxdv")
+
+[node name="basket" type="Area2D" parent="." unique_id=47123302]
+position = Vector2(570, 589)
+scale = Vector2(0.46519488, 0.46519488)
+script = ExtResource("2_4c0c6")
+
+[node name="baskettexture" type="Sprite2D" parent="basket" unique_id=811882117]
+texture = ExtResource("3_yiing")
+
+[node name="basketbody" type="CollisionShape2D" parent="basket" unique_id=2008046350]
+position = Vector2(-2.1496367, 30.094913)
+shape = SubResource("RectangleShape2D_yiing")
+
+[node name="Timer" type="Timer" parent="." unique_id=1393454888]
+autostart = true
+
+[node name="countlabel" type="Label" parent="." unique_id=128891374]
+offset_left = 29.0
+offset_top = 96.0
+offset_right = 193.0
+offset_bottom = 169.0
+theme_override_fonts/font = ExtResource("6_knknf")
+theme_override_font_sizes/font_size = 50
+
+[node name="themedtimer" parent="." unique_id=408241090 instance=ExtResource("3_4c0c6")]
+position = Vector2(-27, -25)
