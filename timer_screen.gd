@@ -18,7 +18,7 @@ func _ready() -> void:
 		get_tree().change_scene_to_file("res://scenes/loserscreen.tscn")
 		return
 
-	if Globalscript.minigames_done < 3: 
+	if Globalscript.minigames_done < 4: 
 		Globalscript.minigames_done = max(Globalscript.minigames_done + 1, 1)
 		get_tree().change_scene_to_file("res://scenes/minigame_" + str(Globalscript.minigames_done) + ".tscn")
 		Transitionscreen.transition()

@@ -13,7 +13,7 @@ func _ready() -> void:
 	$Key2.key_collected.connect(Key_collect)
 	$Key3.key_collected.connect(Key_collect)
 
-	await themedtimer.Timer(15.0)
+	await themedtimer.Timer(10.0)
 	timer_end = true
 
 
