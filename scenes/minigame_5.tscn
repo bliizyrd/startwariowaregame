@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dkfybftfd75xd"]
+
+[ext_resource type="Script" uid="uid://bpt5oxhewkjrj" path="res://scripts/minigame_5.gd" id="1_mye35"]
+[ext_resource type="Texture2D" uid="uid://dyyqno8850x4i" path="res://assets/warioware player icon renewed1.png" id="2_0m6xo"]
+[ext_resource type="Texture2D" uid="uid://c5ujabs0y3wxf" path="res://assets/warioware background.png" id="2_rtm12"]
+[ext_resource type="PackedScene" uid="uid://bxtgyt5ryfc6s" path="res://scenes/themedtimer.tscn" id="3_0m6xo"]
+[ext_resource type="Texture2D" uid="uid://2211vu3awilc" path="res://assets/warioware player icon odd.png" id="3_fd0vc"]
+[ext_resource type="FontFile" uid="uid://dne10vnt5b88d" path="res://assets/Isometra-Regular.ttf" id="4_0m6xo"]
+
+[node name="minigame_5" type="Node2D" unique_id=752045345]
+script = ExtResource("1_mye35")
+normal_texture = ExtResource("2_0m6xo")
+odd_texture = ExtResource("3_fd0vc")
+duration = 8.0
+rows = 4
+cell_size = 110.0
+
+[node name="background" type="TextureRect" parent="." unique_id=819169160]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.5999309, 0.6001366)
+texture = ExtResource("2_rtm12")
+
+[node name="grid" type="GridContainer" parent="." unique_id=4563372]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="countlabel" type="Label" parent="." unique_id=2004611030]
+offset_right = 293.0
+offset_bottom = 194.0
+theme_override_fonts/font = ExtResource("4_0m6xo")
+theme_override_font_sizes/font_size = 60
+
+[node name="themedtimer" parent="." unique_id=408241090 instance=ExtResource("3_0m6xo")]
+position = Vector2(793, 467)
+scale = Vector2(0.85303396, 1.7322615)

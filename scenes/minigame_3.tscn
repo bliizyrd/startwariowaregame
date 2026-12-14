@@ -9,7 +9,7 @@
 [ext_resource type="FontFile" uid="uid://dne10vnt5b88d" path="res://assets/Isometra-Regular.ttf" id="6_knknf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yiing"]
-size = Vector2(223.56226, 111.781006)
+size = Vector2(223.56226, 85.985535)
 
 [node name="minigame_3" type="Node2D" unique_id=2000148552]
 script = ExtResource("1_rguwe")
@@ -31,7 +31,7 @@ script = ExtResource("2_4c0c6")
 texture = ExtResource("3_yiing")
 
 [node name="basketbody" type="CollisionShape2D" parent="basket" unique_id=2008046350]
-position = Vector2(-2.1496367, 30.094913)
+position = Vector2(0, 45.14258)
 shape = SubResource("RectangleShape2D_yiing")
 
 [node name="Timer" type="Timer" parent="." unique_id=1393454888]

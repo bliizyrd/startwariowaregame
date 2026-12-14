@@ -11,7 +11,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	
-	timer.text = "Time Left: " + str(snapped(time, 0.10)) # this makes names easier
+	timer.text = "Time Left: " + str(snapped(max(time, 0.0), 0.10)) # this makes names easier
 
 func Timer(start_time: float): # making a new function for timer countdown!
 	# we want the timer to go down, and when it reaches 0 it transitions 
