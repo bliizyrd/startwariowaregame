@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bejah3qrb5w1w"]
 
-[ext_resource type="Script" uid="uid://bpylqcmbn30ub" path="res://minigame_2.gd" id="1_ksu6r"]
+[ext_resource type="Script" uid="uid://bpylqcmbn30ub" path="res://scripts/minigame_2.gd" id="1_ksu6r"]
 [ext_resource type="Texture2D" uid="uid://c5ujabs0y3wxf" path="res://assets/warioware background.png" id="2_dqa6p"]
 [ext_resource type="PackedScene" uid="uid://bxtgyt5ryfc6s" path="res://scenes/themedtimer.tscn" id="3_c3ytc"]
 [ext_resource type="Texture2D" uid="uid://c2tr81dttdw3i" path="res://assets/croppedkeymade.png" id="4_dqa6p"]
-[ext_resource type="Script" uid="uid://c02mr27jyo5bq" path="res://button_1.gd" id="4_ksu6r"]
+[ext_resource type="Script" uid="uid://c02mr27jyo5bq" path="res://scripts/button_1.gd" id="4_ksu6r"]
 
 [node name="minigame_2" type="Node2D" unique_id=892982309]
 script = ExtResource("1_ksu6r")

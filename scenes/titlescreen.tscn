@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b0s2qfladjew"]
 
-[ext_resource type="Script" uid="uid://d8mgnvledwrf" path="res://titlescreen.gd" id="1_v6ms7"]
+[ext_resource type="Script" uid="uid://d8mgnvledwrf" path="res://scripts/titlescreen.gd" id="1_v6ms7"]
 [ext_resource type="Texture2D" uid="uid://c5ujabs0y3wxf" path="res://assets/warioware background.png" id="2_v6ms7"]
 [ext_resource type="FontFile" uid="uid://dne10vnt5b88d" path="res://assets/Isometra-Regular.ttf" id="3_rpvs4"]
 [ext_resource type="Texture2D" uid="uid://dekeevv53x7j0" path="res://assets/warioware buttons.png" id="4_v6ms7"]

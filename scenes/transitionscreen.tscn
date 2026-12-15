@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bk615tqa8gvt7"]
 
-[ext_resource type="Script" uid="uid://oqqlqenetoq" path="res://transitionscreen.gd" id="1_uentv"]
+[ext_resource type="Script" uid="uid://oqqlqenetoq" path="res://scripts/transitionscreen.gd" id="1_uentv"]
 
 [sub_resource type="Animation" id="Animation_o0614"]
 length = 0.001

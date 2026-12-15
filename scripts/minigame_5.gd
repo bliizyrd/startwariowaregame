@@ -19,8 +19,8 @@ var finished = false
 
 func _ready() -> void:
 	Transitionscreen.transition()
-	_build_grid()
-	_update_label()
+	_build_grid() # builds grid
+	_update_label() # updates round label
 	await themedtimer.Timer(duration)
 	_end_minigame(false)
 
@@ -31,13 +31,13 @@ func _build_grid() -> void:
 		child.queue_free()
 
 	grid.columns = columns
-	var total = columns * rows
-	var odd_index = randi() % total
+	var total = columns * rows 
+	var odd_index = randi() % total # generates odd pear randomly 
 	
 	
 	for i in total:
 		var is_odd = (i == odd_index)
-		var b = TextureButton.new()
+		var b = TextureButton.new() # creates a texture button for normal and odd pears
 		b.texture_normal = normal_texture
 		if is_odd:
 			if  odd_texture != null:
@@ -52,7 +52,7 @@ func _build_grid() -> void:
 		grid.add_child(b)
 	
 	
-	var sep = 4.0
+	var sep = 4.0 # all of this works out the grid's width and height and moves it to the centre of the screen
 	var w = columns * cell_size + (columns - 1) * sep
 	var h = rows * cell_size + (rows - 1) * sep
 	grid.position = (get_viewport_rect().size - Vector2(w, h)) / 2.0
@@ -62,23 +62,23 @@ func _on_button_pressed(is_odd: bool, button: TextureButton) -> void:
 		return
 	if is_odd:
 		if round_number >= rounds:
-			_end_minigame(true)
+			_end_minigame(true) # if you complete all rounds, you win.
 		else:
-			round_number += 1
+			round_number += 1 # this creates the next round
 			_update_label()
-			_build_grid()
+			_build_grid() # this creates a new grid
 	else:
 		button.disabled = true      # so you cant click the wrong one again
-		button.modulate.a = 0.3
-		themedtimer.time -= 1.5     #wrong clicks will cost 1.5 of themedtimer time
+		button.modulate.a = 0.3     # wrong clicked pear becomes less visible
+		themedtimer.time -= 1.5     # wrong clicks will cost 1.5 of themedtimer time
 
 
 func _update_label() -> void:
-	countlabel.text = "Round" + str(round_number) + " / " + str(rounds)
+	countlabel.text = "Round" + str(round_number) + " / " + str(rounds) # updates the score
 
 func _end_minigame(won: bool) -> void:
 	if finished:
-		return
+		return 
 	finished = true
 	if not won:
 		Globalscript.lives -= 1

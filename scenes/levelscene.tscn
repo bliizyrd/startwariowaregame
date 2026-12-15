@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c4jlg3l5kwyea"]
 
-[ext_resource type="Script" uid="uid://drlwlrheg5lst" path="res://timer_screen.gd" id="1_17jo7"]
+[ext_resource type="Script" uid="uid://drlwlrheg5lst" path="res://scripts/timer_screen.gd" id="1_17jo7"]
 [ext_resource type="Texture2D" uid="uid://c5ujabs0y3wxf" path="res://assets/warioware background.png" id="2_17jo7"]
-[ext_resource type="Texture2D" uid="uid://bowmohlo185pg" path="res://assets/warioware_health_icon-removebg-preview.png" id="3_17jo7"]
+[ext_resource type="Texture2D" uid="uid://dytqw86aweciv" path="res://assets/warioware_health_icon-removebg-preview.png" id="3_17jo7"]
 [ext_resource type="FontFile" uid="uid://dne10vnt5b88d" path="res://assets/Isometra-Regular.ttf" id="4_17jo7"]
 
 [node name="timerscreen" type="Node2D" unique_id=1419697283]

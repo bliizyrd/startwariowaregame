@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bxtgyt5ryfc6s"]
 
-[ext_resource type="Script" uid="uid://bsyhfpm1no32l" path="res://themedtimer.gd" id="1_7apap"]
+[ext_resource type="Script" uid="uid://bsyhfpm1no32l" path="res://scripts/themedtimer.gd" id="1_7apap"]
 [ext_resource type="FontFile" uid="uid://dne10vnt5b88d" path="res://assets/Isometra-Regular.ttf" id="2_1or6t"]
 
 [node name="themedtimer" type="Node2D" unique_id=408241090]

@@ -22,19 +22,19 @@ func _ready() -> void:
 func _spawn_pear() -> void:
 	if finished:
 		return
-	var pear = fallingpear.instantiate()
+	var pear = fallingpear.instantiate() 
 	var width = get_viewport_rect().size.x
-	pear.position = Vector2(randf_range(60.0, width - 60.0), -40.0)
+	pear.position = Vector2(randf_range(60.0, width - 60.0), -40.0) 
 	pear.fall_speed = randf_range(250.0, 400.0)
 	pear.caught.connect(_on_pear_caught)
 	add_child(pear)
 
 
-func _on_pear_caught() -> void:
-	caught_count += 1
+func _on_pear_caught() -> void: # logic for when the player catches a pear with then increases caught count and updates label
+	caught_count += 1 
 	_update_label()
-	if caught_count >= target:
-		_end_minigame(true)
+	if caught_count >= target: # and if caught count reaches the target
+		_end_minigame(true) # game ends
 
 func _update_label() -> void:
 	countlabel.text = "Caught: " + str(caught_count) + " / " + str(target)

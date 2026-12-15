@@ -7,6 +7,7 @@
 
 [node name="minigame_4" type="Node2D" unique_id=280983795]
 script = ExtResource("1_3n4v2")
+target = 4
 
 [node name="background" type="TextureRect" parent="." unique_id=612550645]
 offset_right = 40.0
