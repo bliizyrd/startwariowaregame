@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dmr2xbg3h45ec"
-path="res://.godot/imported/warioware player icon renewed.png-72886c52d7cd647c3db7e9a66e41b68e.ctex"
+uid="uid://c2tr81dttdw3i"
+path="res://.godot/imported/croppedkeymade.png-692440b4adb533fdd845515639a1402f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/warioware player icon renewed.png"
-dest_files=["res://.godot/imported/warioware player icon renewed.png-72886c52d7cd647c3db7e9a66e41b68e.ctex"]
+source_file="res://assets/croppedkeymade.png"
+dest_files=["res://.godot/imported/croppedkeymade.png-692440b4adb533fdd845515639a1402f.ctex"]
 
 [params]
 

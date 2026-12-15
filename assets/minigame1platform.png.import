@@ -2,21 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btwyfgskkfjvw"
-path="res://.godot/imported/warioware_player_icon-removebg-preview.png-f33c3408d74d9f2a2c583271043106ad.ctex"
+uid="uid://seplcufoke06"
+path="res://.godot/imported/minigame1platform.png-444c38eb665f3b39a2a3c97cf5a53e4a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/warioware_player_icon-removebg-preview.png"
-dest_files=["res://.godot/imported/warioware_player_icon-removebg-preview.png-f33c3408d74d9f2a2c583271043106ad.ctex"]
+source_file="res://assets/minigame1platform.png"
+dest_files=["res://.godot/imported/minigame1platform.png-444c38eb665f3b39a2a3c97cf5a53e4a.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

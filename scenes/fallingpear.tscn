@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://buugx8l7y4ddu"]
 
 [ext_resource type="Script" uid="uid://il4vufyyldp7" path="res://scripts/pear.gd" id="1_d6ue6"]
-[ext_resource type="Texture2D" uid="uid://6kfporman0yf" path="res://assets/warioware_player_icon4.png_-removebg-preview.png" id="2_wkpel"]
+[ext_resource type="Texture2D" uid="uid://dyyqno8850x4i" path="res://assets/warioware player icon renewed1.png" id="2_d6ue6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yu5tm"]
 radius = 48.259716
@@ -13,7 +13,9 @@ script = ExtResource("1_d6ue6")
 scale = Vector2(0.48350742, 0.48350742)
 
 [node name="Sprite2D" type="Sprite2D" parent="peararea" unique_id=778902719]
-texture = ExtResource("2_wkpel")
+position = Vector2(-29.852335, 34.12564)
+scale = Vector2(0.98322904, 0.89538807)
+texture = ExtResource("2_d6ue6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="peararea" unique_id=1854529951]
 position = Vector2(-34, 54)

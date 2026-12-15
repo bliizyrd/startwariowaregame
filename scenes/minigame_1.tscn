@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cmwr446rvlu01" path="res://minigame_1.gd" id="1_fa05o"]
 [ext_resource type="Texture2D" uid="uid://c5ujabs0y3wxf" path="res://assets/warioware background.png" id="1_og05i"]
 [ext_resource type="PackedScene" uid="uid://cgy8ag0u1tdqf" path="res://scenes/player.tscn" id="2_lmjug"]
-[ext_resource type="Texture2D" uid="uid://bs40fb65lux8k" path="res://assets/keymade.png" id="3_lmjug"]
+[ext_resource type="Texture2D" uid="uid://seplcufoke06" path="res://assets/minigame1platform.png" id="3_r58ir"]
 [ext_resource type="Script" uid="uid://dvsgvcvae8h4l" path="res://key.gd" id="3_v5ebm"]
 [ext_resource type="PackedScene" uid="uid://bxtgyt5ryfc6s" path="res://scenes/themedtimer.tscn" id="6_vc5od"]
 [ext_resource type="Script" uid="uid://bgxfv6u4n5ymy" path="res://key_2.gd" id="6_xpvfh"]
@@ -65,6 +65,9 @@ _data = {
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_og05i"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0eh81"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_oxfl2"]
+load_path = "res://.godot/imported/keymade.png-d691c36c6e824ba3e41bb31c71247d94.ctex"
 
 [sub_resource type="Animation" id="Animation_v5ebm"]
 length = 0.001
@@ -133,13 +136,13 @@ shape = SubResource("RectangleShape2D_yu5tm")
 [node name="platform2" type="StaticBody2D" parent="." unique_id=1593330587]
 position = Vector2(567, 347)
 
-[node name="ColorRect" type="ColorRect" parent="platform2" unique_id=1950069294]
-offset_left = -105.0
-offset_top = -15.0
-offset_right = 105.0
-offset_bottom = 16.0
-color = Color(0.45882353, 0.2627451, 0.2, 1)
-metadata/_edit_use_anchors_ = true
+[node name="TextureRect" type="TextureRect" parent="platform2" unique_id=385463507]
+offset_left = -117.0
+offset_top = -61.999996
+offset_right = 183.0
+offset_bottom = 88.0
+scale = Vector2(0.75, 0.65)
+texture = ExtResource("3_r58ir")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="platform2" unique_id=867550456]
 shape = SubResource("RectangleShape2D_0eh81")
@@ -149,12 +152,13 @@ one_way_collision_margin = 8.0
 [node name="platform3" type="StaticBody2D" parent="." unique_id=1430074557]
 position = Vector2(0, -16)
 
-[node name="ColorRect" type="ColorRect" parent="platform3" unique_id=371917066]
-offset_left = 210.0
-offset_top = 449.0
-offset_right = 459.0
-offset_bottom = 480.0
-color = Color(0.45882353, 0.2627451, 0.2, 1)
+[node name="TextureRect" type="TextureRect" parent="platform3" unique_id=1734255821]
+offset_left = 189.99998
+offset_top = 370.0
+offset_right = 490.0
+offset_bottom = 520.0
+scale = Vector2(0.9322407, 0.9918976)
+texture = ExtResource("3_r58ir")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="platform3" unique_id=1959806526]
 position = Vector2(334.5, 464.5)
@@ -165,19 +169,13 @@ one_way_collision_margin = 8.0
 [node name="platform4" type="StaticBody2D" parent="." unique_id=1322850583]
 position = Vector2(1017, 185)
 
-[node name="ColorRect" type="ColorRect" parent="platform4" unique_id=1087377574]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -79.0
-offset_top = -10.0
-offset_right = 107.0
-offset_bottom = 10.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.54898214, 0.2943126, 0.10749579, 1)
+[node name="TextureRect" type="TextureRect" parent="platform4" unique_id=733915547]
+offset_left = -96.0
+offset_top = -70.0
+offset_right = 204.0
+offset_bottom = 80.0
+scale = Vector2(0.6955135, 0.7312752)
+texture = ExtResource("3_r58ir")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="platform4" unique_id=597250539]
 position = Vector2(14, 0)
@@ -188,20 +186,13 @@ one_way_collision_margin = 8.0
 [node name="moving platform" type="AnimatableBody2D" parent="." unique_id=727779296]
 position = Vector2(143, 201)
 
-[node name="ColorRect" type="ColorRect" parent="moving platform" unique_id=356905435]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -120.5
-offset_top = -15.0
-offset_right = 120.5
-offset_bottom = 15.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.5064796, 0.29532626, 0.15158167, 1)
-metadata/_edit_use_anchors_ = true
+[node name="TextureRect" type="TextureRect" parent="moving platform" unique_id=358587446]
+offset_left = -135.0
+offset_top = -95.0
+offset_right = 165.0
+offset_bottom = 55.0
+scale = Vector2(0.88047695, 1.0100007)
+texture = ExtResource("3_r58ir")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="moving platform" unique_id=913232837]
 position = Vector2(0.5, 0)
@@ -248,7 +239,7 @@ offset_top = 34.000004
 offset_right = 2556.0
 offset_bottom = 1084.0
 scale = Vector2(0.17592458, 0.17592458)
-texture = ExtResource("3_lmjug")
+texture = SubResource("CompressedTexture2D_oxfl2")
 
 [node name="animation" type="AnimationPlayer" parent="Key/Key" unique_id=377481921]
 libraries/ = SubResource("AnimationLibrary_j1cg4")
@@ -271,7 +262,7 @@ offset_top = 34.000004
 offset_right = 2556.0
 offset_bottom = 1084.0
 scale = Vector2(0.17592458, 0.17592458)
-texture = ExtResource("3_lmjug")
+texture = SubResource("CompressedTexture2D_oxfl2")
 
 [node name="animation" type="AnimationPlayer" parent="Key2/Key" unique_id=1482153036]
 libraries/ = SubResource("AnimationLibrary_j1cg4")
@@ -294,7 +285,7 @@ offset_top = 34.000004
 offset_right = 2556.0
 offset_bottom = 1084.0
 scale = Vector2(0.17592458, 0.17592458)
-texture = ExtResource("3_lmjug")
+texture = SubResource("CompressedTexture2D_oxfl2")
 
 [node name="animation" type="AnimationPlayer" parent="Key3/Key" unique_id=1843404673]
 libraries/ = SubResource("AnimationLibrary_j1cg4")
