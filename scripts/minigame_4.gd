@@ -37,32 +37,31 @@ func _process(delta: float) -> void:
 		direction = 1
 
 
-func _input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void: # adds input for when you press space or RMB 
 	if finished:
 		return
 	if event.is_action_pressed("jump") or (event is InputEventMouseButton and event.pressed):
-		print("pressed | marker x = ", marker.position.x, " | zone x = ", zone.position.x, " | zone width = ", zone.size.x)
-		_check_hit()
+		_check_hit() # this checks whether your input was a hit or a miss
 
 func _check_hit() -> void:
 	var center = marker.position.x + marker.size.x / 2.0
-	print("center = ", center, " | zone = ", zone.position.x, " to ", zone.position.x + zone.size.x, " | marker width = ", marker.size.x)
 	if center >= zone.position.x and center <= zone.position.x + zone.size.x:
-		hits += 1
-		marker_speed += 150.0
-		_update_label()
+		hits += 1 # if the marker position is inside zone position you get hit + 1
+		marker_speed += 150.0 # and the marker speed increases by 150 every hit
+		_update_label() # updates score/hits
 		if hits >= target:
-			_end_minigame(true)
+			_end_minigame(true) # ends minigame if hits are greater than or equal to target set
 		else:
-			_move_zone()
+			_move_zone() # otherwise the zone moves ^
 	else:
-		hits = 0
-		countlabel.text = "MISS!!!"
-		await get_tree().create_timer(0.3).timeout
+		hits = 0 # this resets the hits everytime you click outside zone
+		countlabel.text = "MISS!!!" # and you get a text prompt saying you missed :(
+		await get_tree().create_timer(0.3).timeout # the text stays for 0.3 seconds
 		_update_label()
 
 func _move_zone() -> void:
-	zone.position.x = randf_range(0.0, bar.size.x - zone.size.x)
+	zone.position.x = randf_range(0.0, bar.size.x - zone.size.x) # this randomly moves the x
+	# position of the zone within the bar
 
 func _update_label() -> void:
 	countlabel.text = "Hits: " + str(hits) + " / " + str(target)
