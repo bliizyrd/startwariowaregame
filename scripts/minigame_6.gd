@@ -1,5 +1,7 @@
 extends Node2D
 
+const WORM_FRONT = preload("res://assets/minigame6wormfront.png")
+const WORM_BACK = preload("res://assets/minigame6wormback.png")
 
 @onready var message = $message
 @onready var player = $player
@@ -7,6 +9,7 @@ extends Node2D
 @onready var themedtimer = $themedtimer
 @onready var killzone = $killzone
 @onready var spawn_position = player.global_position
+@onready var worm = $worm
 
 
 var watching = false
@@ -17,6 +20,7 @@ func _ready() -> void:
 	worm_loop()
 	start_timer()
 	killzone.body_entered.connect(_on_killzone_entered)
+	
 	
 
 func _on_killzone_entered(body: Node2D) -> void:
@@ -33,6 +37,7 @@ func start_timer() -> void:
 func worm_loop() -> void:
 	while not finished:
 		watching = false
+		worm.texture = WORM_BACK
 		message.text = "GO! The worm is distracted!!"
 		await get_tree().create_timer(randf_range(2.5, 4.0)).timeout
 		if finished:
@@ -41,10 +46,11 @@ func worm_loop() -> void:
 		await get_tree().create_timer(1.0).timeout
 		if finished:
 			return
+		worm.texture = WORM_FRONT
 		watching = true
 		message.text = "DON'T MOVE!!"
-		await get_tree().create_timer(randf_range(1.0, 1.5)).timeout
-		
+		await get_tree().create_timer(randf_range(2.0, 3.0)).timeout
+
 
 func _physics_process(delta: float) -> void:
 	if finished:

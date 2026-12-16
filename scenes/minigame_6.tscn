@@ -2,10 +2,21 @@
 
 [ext_resource type="Script" uid="uid://h4hn2iwohu8a" path="res://scripts/minigame_6.gd" id="1_5878w"]
 [ext_resource type="Texture2D" uid="uid://ycqajbjv6rv7" path="res://assets/wariowareendscreen.png" id="2_ahxp1"]
-[ext_resource type="Texture2D" uid="uid://dytqw86aweciv" path="res://assets/warioware_health_icon-removebg-preview.png" id="3_brg8y"]
 [ext_resource type="Texture2D" uid="uid://seplcufoke06" path="res://assets/minigame1platform.png" id="3_j7byj"]
 [ext_resource type="PackedScene" uid="uid://cgy8ag0u1tdqf" path="res://scenes/player.tscn" id="4_j7byj"]
 [ext_resource type="PackedScene" uid="uid://bxtgyt5ryfc6s" path="res://scenes/themedtimer.tscn" id="6_fmbmj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_brg8y"]
+bg_color = Color(0.33288068, 0.3328807, 0.33288056, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.19793725, 0.19793722, 0.19793722, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_brg8y"]
 size = Vector2(138, 20)
@@ -94,6 +105,9 @@ size = Vector2(124, 2)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_j7byj"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fmbmj"]
+size = Vector2(1000, 20)
+
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_brg8y"]
 
 [node name="minigame_6" type="Node2D" unique_id=24492031]
@@ -105,16 +119,23 @@ offset_bottom = 1080.0
 scale = Vector2(0.6000971, 0.5998413)
 texture = ExtResource("2_ahxp1")
 
-[node name="message" type="Label" parent="." unique_id=220427714]
-offset_left = 344.0
-offset_top = 49.0
-offset_right = 384.0
-offset_bottom = 72.0
-theme_override_font_sizes/font_size = 30
-
 [node name="worm" type="Sprite2D" parent="." unique_id=3728649]
 position = Vector2(614, 132)
-texture = ExtResource("3_brg8y")
+scale = Vector2(0.5090164, 0.4428918)
+
+[node name="message" type="Label" parent="." unique_id=220427714]
+offset_left = 26.0
+offset_top = 49.0
+offset_right = 66.0
+offset_bottom = 101.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/shadow_outline_size = 3
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_brg8y")
 
 [node name="startingplatform" type="StaticBody2D" parent="." unique_id=119660191]
 position = Vector2(68, 546)
@@ -256,6 +277,12 @@ scale = Vector2(0.8937862, 0.7836012)
 [node name="worldboundarybody" type="CollisionShape2D" parent="worldboundary" unique_id=639570379]
 rotation = 1.5707964
 shape = SubResource("WorldBoundaryShape2D_j7byj")
+
+[node name="worldboundary2" type="StaticBody2D" parent="." unique_id=86846048]
+
+[node name="worldboundary2body" type="CollisionShape2D" parent="worldboundary2" unique_id=1551284645]
+position = Vector2(655, -26)
+shape = SubResource("RectangleShape2D_fmbmj")
 
 [node name="killzone" type="Area2D" parent="." unique_id=2145151075]
 position = Vector2(593, 787)
