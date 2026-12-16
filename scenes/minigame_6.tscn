@@ -1,0 +1,216 @@
+[gd_scene format=3 uid="uid://cpdl2wsjeyxi4"]
+
+[ext_resource type="Script" uid="uid://h4hn2iwohu8a" path="res://scripts/minigame_6.gd" id="1_5878w"]
+[ext_resource type="Texture2D" uid="uid://ycqajbjv6rv7" path="res://assets/wariowareendscreen.png" id="2_ahxp1"]
+[ext_resource type="Texture2D" uid="uid://seplcufoke06" path="res://assets/minigame1platform.png" id="3_j7byj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_brg8y"]
+size = Vector2(138, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ahxp1"]
+size = Vector2(156, 20)
+
+[sub_resource type="Animation" id="Animation_ahxp1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(502, 321)]
+}
+
+[sub_resource type="Animation" id="Animation_j7byj"]
+resource_name = "platform right left"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 5
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(502, 321), Vector2(750, 321)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_brg8y"]
+_data = {
+&"RESET": SubResource("Animation_ahxp1"),
+&"platform right left": SubResource("Animation_j7byj")
+}
+
+[sub_resource type="Animation" id="Animation_brg8y"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(931, 321)]
+}
+
+[sub_resource type="Animation" id="Animation_fmbmj"]
+resource_name = "platform up down"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(931, 150), Vector2(931, 321)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0js1j"]
+_data = {
+&"RESET": SubResource("Animation_brg8y"),
+&"platform up down": SubResource("Animation_fmbmj")
+}
+
+[node name="minigame_6" type="Node2D" unique_id=24492031]
+script = ExtResource("1_5878w")
+
+[node name="background" type="TextureRect" parent="." unique_id=479071840]
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.6000971, 0.5998413)
+texture = ExtResource("2_ahxp1")
+
+[node name="message" type="Label" parent="." unique_id=220427714]
+offset_left = 344.0
+offset_top = 49.0
+offset_right = 384.0
+offset_bottom = 72.0
+theme_override_font_sizes/font_size = 30
+
+[node name="worm" type="Sprite2D" parent="." unique_id=3728649]
+
+[node name="startingplatform" type="StaticBody2D" parent="." unique_id=119660191]
+position = Vector2(68, 546)
+
+[node name="startingplatformimage" type="TextureRect" parent="startingplatform" unique_id=1199330073]
+offset_left = -83.0
+offset_top = -65.0
+offset_right = 217.0
+offset_bottom = 85.0
+scale = Vector2(0.5268509, 0.65549767)
+texture = ExtResource("3_j7byj")
+
+[node name="startingplatformbody" type="CollisionShape2D" parent="startingplatform" unique_id=1260102391]
+shape = SubResource("RectangleShape2D_brg8y")
+
+[node name="platform1" type="StaticBody2D" parent="." unique_id=532137508]
+position = Vector2(293, 484)
+
+[node name="platform1image" type="TextureRect" parent="platform1" unique_id=1371322499]
+offset_left = -81.99999
+offset_top = -65.0
+offset_right = 218.0
+offset_bottom = 85.0
+scale = Vector2(0.527, 0.655)
+texture = ExtResource("3_j7byj")
+
+[node name="platform1body" type="CollisionShape2D" parent="platform1" unique_id=2071846012]
+shape = SubResource("RectangleShape2D_ahxp1")
+
+[node name="platform2" type="StaticBody2D" parent="." unique_id=883755691]
+position = Vector2(72, 402)
+
+[node name="platform2image" type="TextureRect" parent="platform2" unique_id=1511674229]
+offset_left = -81.99999
+offset_top = -65.0
+offset_right = 218.0
+offset_bottom = 85.0
+scale = Vector2(0.527, 0.655)
+texture = ExtResource("3_j7byj")
+metadata/_edit_use_anchors_ = true
+
+[node name="platform2body" type="CollisionShape2D" parent="platform2" unique_id=1168636431]
+shape = SubResource("RectangleShape2D_ahxp1")
+
+[node name="platform3" type="StaticBody2D" parent="." unique_id=1082708582]
+position = Vector2(288, 321)
+
+[node name="platform3image" type="TextureRect" parent="platform3" unique_id=1476309557]
+offset_left = -81.99999
+offset_top = -65.0
+offset_right = 218.0
+offset_bottom = 85.0
+scale = Vector2(0.527, 0.655)
+texture = ExtResource("3_j7byj")
+metadata/_edit_use_anchors_ = true
+
+[node name="platform3body" type="CollisionShape2D" parent="platform3" unique_id=372592957]
+shape = SubResource("RectangleShape2D_ahxp1")
+
+[node name="platform4" type="StaticBody2D" parent="." unique_id=1882934233]
+position = Vector2(502, 321)
+
+[node name="platform4image" type="TextureRect" parent="platform4" unique_id=498592524]
+offset_left = -81.99999
+offset_top = -65.0
+offset_right = 218.0
+offset_bottom = 85.0
+scale = Vector2(0.527, 0.655)
+texture = ExtResource("3_j7byj")
+metadata/_edit_use_anchors_ = true
+
+[node name="platform4body" type="CollisionShape2D" parent="platform4" unique_id=2014741393]
+shape = SubResource("RectangleShape2D_ahxp1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="platform4" unique_id=691045714]
+libraries/ = SubResource("AnimationLibrary_brg8y")
+autoplay = &"platform right left"
+
+[node name="platform5" type="StaticBody2D" parent="." unique_id=1681681298]
+position = Vector2(931, 321)
+
+[node name="platform5image" type="TextureRect" parent="platform5" unique_id=1618128729]
+offset_left = -81.99999
+offset_top = -65.0
+offset_right = 218.0
+offset_bottom = 85.0
+scale = Vector2(0.527, 0.655)
+texture = ExtResource("3_j7byj")
+metadata/_edit_use_anchors_ = true
+
+[node name="platform5body" type="CollisionShape2D" parent="platform5" unique_id=19953158]
+shape = SubResource("RectangleShape2D_ahxp1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="platform5" unique_id=2001509876]
+libraries/ = SubResource("AnimationLibrary_0js1j")
+autoplay = &"platform up down"
+
+[node name="platform6" type="StaticBody2D" parent="." unique_id=1807700206]
+position = Vector2(1079, 150)
+
+[node name="platform6image" type="TextureRect" parent="platform6" unique_id=775068565]
+offset_left = -81.99999
+offset_top = -65.0
+offset_right = 218.0
+offset_bottom = 85.0
+scale = Vector2(0.527, 0.655)
+texture = ExtResource("3_j7byj")
+metadata/_edit_use_anchors_ = true
+
+[node name="platform6body" type="CollisionShape2D" parent="platform6" unique_id=1648606195]
+shape = SubResource("RectangleShape2D_ahxp1")
