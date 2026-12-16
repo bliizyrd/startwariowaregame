@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" uid="uid://h4hn2iwohu8a" path="res://scripts/minigame_6.gd" id="1_5878w"]
 [ext_resource type="Texture2D" uid="uid://ycqajbjv6rv7" path="res://assets/wariowareendscreen.png" id="2_ahxp1"]
+[ext_resource type="Texture2D" uid="uid://dytqw86aweciv" path="res://assets/warioware_health_icon-removebg-preview.png" id="3_brg8y"]
 [ext_resource type="Texture2D" uid="uid://seplcufoke06" path="res://assets/minigame1platform.png" id="3_j7byj"]
+[ext_resource type="PackedScene" uid="uid://cgy8ag0u1tdqf" path="res://scenes/player.tscn" id="4_j7byj"]
+[ext_resource type="PackedScene" uid="uid://bxtgyt5ryfc6s" path="res://scenes/themedtimer.tscn" id="6_fmbmj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_brg8y"]
 size = Vector2(138, 20)
@@ -86,6 +89,13 @@ _data = {
 &"platform up down": SubResource("Animation_fmbmj")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j7byj"]
+size = Vector2(124, 2)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_j7byj"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_brg8y"]
+
 [node name="minigame_6" type="Node2D" unique_id=24492031]
 script = ExtResource("1_5878w")
 
@@ -103,6 +113,8 @@ offset_bottom = 72.0
 theme_override_font_sizes/font_size = 30
 
 [node name="worm" type="Sprite2D" parent="." unique_id=3728649]
+position = Vector2(614, 132)
+texture = ExtResource("3_brg8y")
 
 [node name="startingplatform" type="StaticBody2D" parent="." unique_id=119660191]
 position = Vector2(68, 546)
@@ -117,6 +129,8 @@ texture = ExtResource("3_j7byj")
 
 [node name="startingplatformbody" type="CollisionShape2D" parent="startingplatform" unique_id=1260102391]
 shape = SubResource("RectangleShape2D_brg8y")
+one_way_collision = true
+one_way_collision_margin = 2.0
 
 [node name="platform1" type="StaticBody2D" parent="." unique_id=532137508]
 position = Vector2(293, 484)
@@ -131,9 +145,11 @@ texture = ExtResource("3_j7byj")
 
 [node name="platform1body" type="CollisionShape2D" parent="platform1" unique_id=2071846012]
 shape = SubResource("RectangleShape2D_ahxp1")
+one_way_collision = true
+one_way_collision_margin = 8.0
 
 [node name="platform2" type="StaticBody2D" parent="." unique_id=883755691]
-position = Vector2(72, 402)
+position = Vector2(72, 381)
 
 [node name="platform2image" type="TextureRect" parent="platform2" unique_id=1511674229]
 offset_left = -81.99999
@@ -146,6 +162,8 @@ metadata/_edit_use_anchors_ = true
 
 [node name="platform2body" type="CollisionShape2D" parent="platform2" unique_id=1168636431]
 shape = SubResource("RectangleShape2D_ahxp1")
+one_way_collision = true
+one_way_collision_margin = 3.0
 
 [node name="platform3" type="StaticBody2D" parent="." unique_id=1082708582]
 position = Vector2(288, 321)
@@ -161,11 +179,13 @@ metadata/_edit_use_anchors_ = true
 
 [node name="platform3body" type="CollisionShape2D" parent="platform3" unique_id=372592957]
 shape = SubResource("RectangleShape2D_ahxp1")
+one_way_collision = true
+one_way_collision_margin = 3.0
 
-[node name="platform4" type="StaticBody2D" parent="." unique_id=1882934233]
+[node name="platformmoving1" type="AnimatableBody2D" parent="." unique_id=171835465]
 position = Vector2(502, 321)
 
-[node name="platform4image" type="TextureRect" parent="platform4" unique_id=498592524]
+[node name="platformmoving1image" type="TextureRect" parent="platformmoving1" unique_id=498592524]
 offset_left = -81.99999
 offset_top = -65.0
 offset_right = 218.0
@@ -174,17 +194,19 @@ scale = Vector2(0.527, 0.655)
 texture = ExtResource("3_j7byj")
 metadata/_edit_use_anchors_ = true
 
-[node name="platform4body" type="CollisionShape2D" parent="platform4" unique_id=2014741393]
+[node name="platformmoving1body" type="CollisionShape2D" parent="platformmoving1" unique_id=2014741393]
 shape = SubResource("RectangleShape2D_ahxp1")
+one_way_collision = true
+one_way_collision_margin = 6.0
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="platform4" unique_id=691045714]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="platformmoving1" unique_id=691045714]
 libraries/ = SubResource("AnimationLibrary_brg8y")
 autoplay = &"platform right left"
 
-[node name="platform5" type="StaticBody2D" parent="." unique_id=1681681298]
+[node name="platformmoving2" type="AnimatableBody2D" parent="." unique_id=1800932808]
 position = Vector2(931, 321)
 
-[node name="platform5image" type="TextureRect" parent="platform5" unique_id=1618128729]
+[node name="platformmoving2image" type="TextureRect" parent="platformmoving2" unique_id=1618128729]
 offset_left = -81.99999
 offset_top = -65.0
 offset_right = 218.0
@@ -193,10 +215,12 @@ scale = Vector2(0.527, 0.655)
 texture = ExtResource("3_j7byj")
 metadata/_edit_use_anchors_ = true
 
-[node name="platform5body" type="CollisionShape2D" parent="platform5" unique_id=19953158]
+[node name="platformmoving2body" type="CollisionShape2D" parent="platformmoving2" unique_id=19953158]
 shape = SubResource("RectangleShape2D_ahxp1")
+one_way_collision = true
+one_way_collision_margin = 6.0
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="platform5" unique_id=2001509876]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="platformmoving2" unique_id=2001509876]
 libraries/ = SubResource("AnimationLibrary_0js1j")
 autoplay = &"platform up down"
 
@@ -214,3 +238,31 @@ metadata/_edit_use_anchors_ = true
 
 [node name="platform6body" type="CollisionShape2D" parent="platform6" unique_id=1648606195]
 shape = SubResource("RectangleShape2D_ahxp1")
+one_way_collision = true
+one_way_collision_margin = 8.0
+
+[node name="goal" type="Area2D" parent="platform6" unique_id=1554882707]
+
+[node name="goalbody" type="CollisionShape2D" parent="platform6/goal" unique_id=1676607837]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_j7byj")
+
+[node name="player" parent="." unique_id=1091460728 instance=ExtResource("4_j7byj")]
+position = Vector2(-450, 73)
+scale = Vector2(0.8937862, 0.7836012)
+
+[node name="worldboundary" type="StaticBody2D" parent="." unique_id=1720392698]
+
+[node name="worldboundarybody" type="CollisionShape2D" parent="worldboundary" unique_id=639570379]
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_j7byj")
+
+[node name="killzone" type="StaticBody2D" parent="." unique_id=384969150]
+position = Vector2(593, 682)
+
+[node name="killzonebody" type="CollisionShape2D" parent="killzone" unique_id=1186896218]
+shape = SubResource("WorldBoundaryShape2D_brg8y")
+
+[node name="themedtimer" parent="." unique_id=408241090 instance=ExtResource("6_fmbmj")]
+position = Vector2(808, 505)
+scale = Vector2(0.81310695, 1.1226363)

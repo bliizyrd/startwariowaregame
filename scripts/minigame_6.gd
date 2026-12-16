@@ -1,40 +1,64 @@
 extends Node2D
 
-
-const GRACE_TIME = 0.8
-const WATCH_TIME = 4.0
+const FALL_Y = 800.0
 
 @onready var message = $message
+@onready var player = $player
+@onready var goal = $platform6/goal
+@onready var themedtimer = $themedtimer
+
 
 var watching = false
 var finished = false
 
 func _ready() -> void:
-	message.text = "DON'T MOVE!!"
-	await get_tree().create_timer(GRACE_TIME).timeout
-	watching = true
-	message.text = "The worm is watching...don't get eaten!"
-	await get_tree().create_timer(WATCH_TIME).timeout
-	if not finished:
-		win()
+	goal.body_entered.connect(_on_goal_entered)
+	worm_loop()
+	start_timer()
 
-func _input(event: InputEvent) -> void:
-	if not watching or finished:
-		return
-	var is_button = event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton
-	if is_button and event.is_pressed() and not event.is_echo():
+func start_timer() -> void:
+	await themedtimer.Timer(20.0)
+	if not finished:
 		lose()
 
+func worm_loop() -> void:
+	while not finished:
+		watching = false
+		message.text = "GO! The worm is distracted!!"
+		await get_tree().create_timer(randf_range(2.5, 4.0)).timeout
+		if finished:
+			return
+		message.text = "the worm is turning..."
+		await get_tree().create_timer(1.0).timeout
+		if finished:
+			return
+		watching = true
+		message.text = "DON'T MOVE!!"
+		await get_tree().create_timer(randf_range(1.0, 1.5)).timeout
+		
+
+func _physics_process(delta: float) -> void:
+	if finished:
+		return
+	var moving = Input.is_action_pressed("move_left") or Input.is_action_pressed("move_right") or Input.is_action_pressed("jump")
+	if (watching and moving) or player.position.y > FALL_Y:
+		lose()
+
+func _on_goal_entered(body: Node2D) -> void:
+	if body == player and not finished:
+		win()
+
 func win() -> void:
-	finished = true
-	message.text = "Phew, I won't be eaten today. You won!"
-	await get_tree().create_timer(1.5).timeout
-	get_tree().change_scene_to_file("res://scenes/levelscene.tscn")
+	_end_minigame("Phew, I won't be eaten today. You won!!")
 
 func lose() -> void:
-	finished = true
-	message.text = "Mmm Delicious Pear. You lost!"
-	await get_tree().create_timer(1.5).timeout
 	Globalscript.lives -= 1
 	Globalscript.minigames_done -= 1
+	_end_minigame("Mmm Delicious pear. You lost!")
+
+func _end_minigame(text: String) -> void:
+	finished = true
+	player.set_physics_process(false)
+	message.text = text
+	await get_tree().create_timer(1.5).timeout
 	get_tree().change_scene_to_file("res://scenes/levelscene.tscn")
