@@ -257,8 +257,8 @@ scale = Vector2(0.8937862, 0.7836012)
 rotation = 1.5707964
 shape = SubResource("WorldBoundaryShape2D_j7byj")
 
-[node name="killzone" type="StaticBody2D" parent="." unique_id=384969150]
-position = Vector2(593, 682)
+[node name="killzone" type="Area2D" parent="." unique_id=2145151075]
+position = Vector2(593, 787)
 
 [node name="killzonebody" type="CollisionShape2D" parent="killzone" unique_id=1186896218]
 shape = SubResource("WorldBoundaryShape2D_brg8y")

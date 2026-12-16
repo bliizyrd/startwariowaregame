@@ -1,11 +1,12 @@
 extends Node2D
 
-const FALL_Y = 800.0
 
 @onready var message = $message
 @onready var player = $player
 @onready var goal = $platform6/goal
 @onready var themedtimer = $themedtimer
+@onready var killzone = $killzone
+@onready var spawn_position = player.global_position
 
 
 var watching = false
@@ -15,6 +16,14 @@ func _ready() -> void:
 	goal.body_entered.connect(_on_goal_entered)
 	worm_loop()
 	start_timer()
+	killzone.body_entered.connect(_on_killzone_entered)
+	
+
+func _on_killzone_entered(body: Node2D) -> void:
+	if body == player and not finished:
+		player.velocity = Vector2.ZERO
+		player.global_position = spawn_position
+		themedtimer.time = 20.0 
 
 func start_timer() -> void:
 	await themedtimer.Timer(20.0)
@@ -41,7 +50,7 @@ func _physics_process(delta: float) -> void:
 	if finished:
 		return
 	var moving = Input.is_action_pressed("move_left") or Input.is_action_pressed("move_right") or Input.is_action_pressed("jump")
-	if (watching and moving) or player.position.y > FALL_Y:
+	if watching and moving:
 		lose()
 
 func _on_goal_entered(body: Node2D) -> void:
