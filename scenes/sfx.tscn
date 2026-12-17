@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ptnndv7jp4vc"]
+
+[ext_resource type="AudioStream" uid="uid://d4kx3jbm7qjc5" path="res://assets/click.wav" id="1_3b1dl"]
+[ext_resource type="Script" uid="uid://qylpncwlw752" path="res://scripts/sfx.gd" id="2_2okqn"]
+
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_4w8nt"]
+clip_count = 1
+clip_0/name = &"click"
+clip_0/stream = ExtResource("1_3b1dl")
+clip_0/auto_advance = 0
+
+[node name="sfx" type="AudioStreamPlayer" unique_id=187712132]
+stream = SubResource("AudioStreamInteractive_4w8nt")
+volume_db = 20.0
+bus = &"sfx"
+script = ExtResource("2_2okqn")

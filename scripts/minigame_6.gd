@@ -49,7 +49,7 @@ func worm_loop() -> void:
 		worm.texture = WORM_FRONT
 		watching = true
 		message.text = "DON'T MOVE!!"
-		await get_tree().create_timer(randf_range(2.0, 3.0)).timeout
+		await get_tree().create_timer(randf_range(2.0, 3.5)).timeout
 
 
 func _physics_process(delta: float) -> void:
@@ -70,6 +70,7 @@ func lose() -> void:
 	Globalscript.lives -= 1
 	Globalscript.minigames_done -= 1
 	_end_minigame("Mmm Delicious pear. You lost!")
+	await get_tree().create_timer(1.5).timeout
 
 func _end_minigame(text: String) -> void:
 	finished = true

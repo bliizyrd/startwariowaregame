@@ -14,10 +14,16 @@ config/name="Istartwithcoolwariowaregame"
 run/main_scene="res://scenes/titlescreen.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
+[audio]
+
+buses/default_bus_layout="uid://bup4kcv4b5j2c"
+
 [autoload]
 
 Globalscript="*uid://kh2sqtjtpf14"
 Transitionscreen="*uid://bk615tqa8gvt7"
+Music="*uid://dlcnu3n1sgmq"
+Sfx="*uid://ptnndv7jp4vc"
 
 [display]
 

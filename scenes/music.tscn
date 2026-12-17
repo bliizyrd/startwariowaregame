@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dlcnu3n1sgmq"]
+
+[ext_resource type="AudioStream" uid="uid://dap81y24iikei" path="res://assets/playful-pixels.mp3" id="1_ibx2e"]
+[ext_resource type="AudioStream" uid="uid://ugmpfd7wqs84" path="res://assets/starlight-strut.mp3" id="2_qnihg"]
+
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_xl81k"]
+stream_count = 2
+stream_0 = ExtResource("1_ibx2e")
+stream_1 = ExtResource("2_qnihg")
+
+[node name="music" type="AudioStreamPlayer" unique_id=80486823]
+stream = SubResource("AudioStreamPlaylist_xl81k")
+autoplay = true
+bus = &"music"
