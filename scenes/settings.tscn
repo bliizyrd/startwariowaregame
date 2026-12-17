@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://b6kmygwkd6m1v"]
+
+[ext_resource type="Script" uid="uid://olche77mjirr" path="res://scripts/settings.gd" id="1_5p8wc"]
+[ext_resource type="Texture2D" uid="uid://c5ujabs0y3wxf" path="res://assets/warioware background.png" id="2_r6d6q"]
+[ext_resource type="FontFile" uid="uid://dne10vnt5b88d" path="res://assets/Isometra-Regular.ttf" id="3_6wm04"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6wm04"]
+bg_color = Color(0.6445115, 0.404417, 0.11381092, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_83j8s"]
+bg_color = Color(0.6431373, 0.40392157, 0.11372549, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ibx2e"]
+bg_color = Color(0.9490196, 0.75686276, 0.30588236, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.54901963, 0.31764707, 0.2509804, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.28235295, 0.28235295, 0.28235295, 0.6)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f4mfi"]
+bg_color = Color(0.5372549, 0.4117647, 0.09411765, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.54901963, 0.31764707, 0.2509804, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.28235295, 0.28235295, 0.28235295, 0.6)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_es4n0"]
+bg_color = Color(0.54901963, 0.31764707, 0.2509804, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.54901963, 0.31764707, 0.2509804, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.28235295, 0.28235295, 0.28235295, 0.6)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[node name="settings" type="CanvasLayer" unique_id=18509243]
+layer = 60
+script = ExtResource("1_5p8wc")
+
+[node name="Panel" type="Panel" parent="." unique_id=55839838]
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=410248057]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+scale = Vector2(0.5999471, 0.5996572)
+texture = ExtResource("2_r6d6q")
+
+[node name="settingscontainer" type="VBoxContainer" parent="." unique_id=1584684605]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -62.5
+offset_right = 150.0
+offset_bottom = 62.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="musiclabel" type="Label" parent="settingscontainer" unique_id=1109224792]
+layout_mode = 2
+text = "Music"
+
+[node name="musicslider" type="HSlider" parent="settingscontainer" unique_id=1984680654]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_6wm04")
+max_value = 1.0
+step = 0.05
+
+[node name="sfxlabel" type="Label" parent="settingscontainer" unique_id=923410998]
+layout_mode = 2
+text = "Sound Effects"
+
+[node name="sfxslider" type="HSlider" parent="settingscontainer" unique_id=1824448581]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_83j8s")
+max_value = 1.0
+step = 0.05
+
+[node name="close" type="Button" parent="settingscontainer" unique_id=848185798]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4117647, 0.22745098, 0.1764706, 1)
+theme_override_fonts/font = ExtResource("3_6wm04")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_ibx2e")
+theme_override_styles/hover = SubResource("StyleBoxFlat_f4mfi")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_es4n0")
+text = "Close"

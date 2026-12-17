@@ -12,5 +12,5 @@ clip_0/auto_advance = 0
 [node name="sfx" type="AudioStreamPlayer" unique_id=187712132]
 stream = SubResource("AudioStreamInteractive_4w8nt")
 volume_db = 20.0
-bus = &"sfx"
+bus = &"SFX"
 script = ExtResource("2_2okqn")

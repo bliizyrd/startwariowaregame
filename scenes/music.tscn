@@ -11,4 +11,4 @@ stream_1 = ExtResource("2_qnihg")
 [node name="music" type="AudioStreamPlayer" unique_id=80486823]
 stream = SubResource("AudioStreamPlaylist_xl81k")
 autoplay = true
-bus = &"music"
+bus = &"Music"
