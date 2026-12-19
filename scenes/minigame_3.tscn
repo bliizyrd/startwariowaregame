@@ -43,8 +43,13 @@ offset_left = 29.0
 offset_top = 96.0
 offset_right = 193.0
 offset_bottom = 169.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/shadow_outline_size = 3
 theme_override_fonts/font = ExtResource("6_knknf")
 theme_override_font_sizes/font_size = 50
 
 [node name="themedtimer" parent="." unique_id=408241090 instance=ExtResource("3_4c0c6")]
-position = Vector2(-27, -25)
+position = Vector2(9.536743e-07, -47)
+scale = Vector2(0.84, 1.451)

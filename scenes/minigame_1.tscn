@@ -112,14 +112,21 @@ _data = {
 script = ExtResource("1_fa05o")
 
 [node name="scrollingbackground" type="Parallax2D" parent="." unique_id=312630911]
-repeat_size = Vector2(1000, 0)
+repeat_size = Vector2(2600, 0)
 autoscroll = Vector2(100, 0)
 repeat_times = 10
 
 [node name="background" type="TextureRect" parent="scrollingbackground" unique_id=2119503601]
-offset_right = 1152.0
-offset_bottom = 648.0
+offset_right = 1920.0
+offset_bottom = 1080.0
 texture = ExtResource("1_og05i")
+
+[node name="background2" type="TextureRect" parent="scrollingbackground" unique_id=1938997873]
+offset_left = 1920.0
+offset_right = 3840.0
+offset_bottom = 1080.0
+texture = ExtResource("1_og05i")
+flip_h = true
 
 [node name="platform1" type="StaticBody2D" parent="." unique_id=733711143]
 
@@ -299,3 +306,5 @@ scale = Vector2(1.8013115, 1.8013115)
 shape = SubResource("CapsuleShape2D_yu5tm")
 
 [node name="themedtimer" parent="." unique_id=408241090 instance=ExtResource("6_vc5od")]
+position = Vector2(-4, -40.000004)
+scale = Vector2(0.84, 1.451)
