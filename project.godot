@@ -27,7 +27,7 @@ Sfx="*uid://ptnndv7jp4vc"
 
 [display]
 
-window/stretch/mode="viewport"
+window/stretch/mode="canvas_items"
 
 [editor_plugins]
 

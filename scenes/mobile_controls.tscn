@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b18um4yxfjesk"]
+
+[ext_resource type="Script" uid="uid://dtx2hv50ipua5" path="res://scripts/mobile_controls.gd" id="1_l7u83"]
+[ext_resource type="Texture2D" uid="uid://qcsqyba5qi5k" path="res://assets/vecteezy_simple-right-arrow-icon_72638580.png" id="2_5yoks"]
+
+[node name="mobile_controls" type="CanvasLayer" unique_id=1800090747]
+layer = 50
+script = ExtResource("1_l7u83")
+
+[node name="left" type="TouchScreenButton" parent="." unique_id=466726777]
+position = Vector2(148, 632.00006)
+rotation = 3.1415927
+scale = Vector2(0.01859375, 0.01491182)
+texture_normal = ExtResource("2_5yoks")
+passby_press = true
+
+[node name="right" type="TouchScreenButton" parent="." unique_id=499781714]
+position = Vector2(140, 533)
+scale = Vector2(0.019, 0.015)
+texture_normal = ExtResource("2_5yoks")
+passby_press = true
+
+[node name="jump" type="TouchScreenButton" parent="." unique_id=2041032028]
+position = Vector2(1000, 629)
+rotation = -1.5707964
+scale = Vector2(0.019, 0.015)
+texture_normal = ExtResource("2_5yoks")

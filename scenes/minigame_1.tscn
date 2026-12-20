@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bxtgyt5ryfc6s" path="res://scenes/themedtimer.tscn" id="6_vc5od"]
 [ext_resource type="Script" uid="uid://bgxfv6u4n5ymy" path="res://scripts/key_2.gd" id="6_xpvfh"]
 [ext_resource type="Script" uid="uid://cclpgbbr8thpb" path="res://scripts/key_3.gd" id="7_r58ir"]
+[ext_resource type="PackedScene" uid="uid://b18um4yxfjesk" path="res://scenes/mobile_controls.tscn" id="9_r58ir"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yu5tm"]
 size = Vector2(1152, 31)
@@ -308,3 +309,7 @@ shape = SubResource("CapsuleShape2D_yu5tm")
 [node name="themedtimer" parent="." unique_id=408241090 instance=ExtResource("6_vc5od")]
 position = Vector2(-4, -40.000004)
 scale = Vector2(0.84, 1.451)
+
+[node name="mobile_controls" parent="." unique_id=1800090747 instance=ExtResource("9_r58ir")]
+offset = Vector2(0, -40)
+transform = Transform2D(1, 0, 0, 1, 0, -40)

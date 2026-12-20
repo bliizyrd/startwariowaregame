@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bxtgyt5ryfc6s" path="res://scenes/themedtimer.tscn" id="3_4c0c6"]
 [ext_resource type="Texture2D" uid="uid://dhv7qvjxoxjxb" path="res://assets/wariowarebasket.png" id="3_yiing"]
 [ext_resource type="FontFile" uid="uid://dne10vnt5b88d" path="res://assets/Isometra-Regular.ttf" id="6_knknf"]
+[ext_resource type="PackedScene" uid="uid://b18um4yxfjesk" path="res://scenes/mobile_controls.tscn" id="8_ybnx4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yiing"]
 size = Vector2(206.36542, 30.094872)
@@ -53,3 +54,5 @@ theme_override_font_sizes/font_size = 50
 [node name="themedtimer" parent="." unique_id=408241090 instance=ExtResource("3_4c0c6")]
 position = Vector2(9.536743e-07, -47)
 scale = Vector2(0.84, 1.451)
+
+[node name="mobile_controls" parent="." unique_id=1800090747 instance=ExtResource("8_ybnx4")]
